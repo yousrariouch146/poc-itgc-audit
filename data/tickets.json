@@ -1,0 +1,52 @@
+[
+  {
+    "id": "INC001",
+    "raw_text": "Incident critique détecté sur le serveur de production à 08h12. L'équipe infrastructure a été notifiée. Résolution effectuée à 11h45 le même jour. Priorité : P1. Équipe : Infrastructure.",
+    "expected_priority": "P1",
+    "expected_resolution_hours": 3.55
+  },
+  {
+    "id": "INC002",
+    "raw_text": "Panne du service d'authentification signalée à 14h00. Ticket ouvert en priorité P2. Résolu le lendemain à 10h30 par l'équipe sécurité.",
+    "expected_priority": "P2",
+    "expected_resolution_hours": 20.5
+  },
+  {
+    "id": "INC003",
+    "raw_text": "Incident P1 ouvert à 09h00 suite à une indisponibilité totale de la plateforme de paiement. Clôturé à 15h30 par l'équipe applicative.",
+    "expected_priority": "P1",
+    "expected_resolution_hours": 6.5
+  },
+  {
+    "id": "INC004",
+    "raw_text": "Alerte de sécurité de niveau P2 détectée à 16h45. L'équipe SOC a pris en charge le ticket. Résolution confirmée à 18h00.",
+    "expected_priority": "P2",
+    "expected_resolution_hours": 1.25
+  },
+  {
+    "id": "INC005",
+    "raw_text": "Coupure réseau totale signalée à 07h30, classée P1. Aucune résolution documentée dans le ticket. Statut : ouvert.",
+    "expected_priority": "P1",
+    "expected_resolution_hours": null
+  },
+  {
+    "id": "INC006",
+    "raw_text": "Incident P2 sur l'application RH détecté lundi à 09h00. Résolu mercredi à 11h00 par l'équipe support.",
+    "expected_priority": "P2",
+    "expected_resolution_hours": 50.0
+  },
+  {
+    "id": "CHG001",
+    "raw_text": "Demande de changement pour mise à jour du pare-feu. Approuvée par le Change Advisory Board le 12/06. Déployée le 13/06.",
+    "expected_priority": "CHANGE",
+    "expected_resolution_hours": null,
+    "has_approval": true
+  },
+  {
+    "id": "CHG002",
+    "raw_text": "Changement d'urgence déployé en production le 15/06 à 02h00. Aucun ticket d'approbation trouvé dans le système.",
+    "expected_priority": "CHANGE",
+    "expected_resolution_hours": null,
+    "has_approval": false
+  }
+]
