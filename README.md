@@ -1,6 +1,6 @@
 # POC Neuro-Symbolique — Audit ITGC & Problem Management Automatisés
 
-**Auteur :** Yousra Riouch
+**Autrice :** Yousra Riouch
 **Année :** 2026
 **Stack :** Python · API Claude (Anthropic) · Règles symboliques
 

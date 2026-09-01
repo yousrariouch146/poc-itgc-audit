@@ -1,6 +1,6 @@
 """
 POC Neuro-symbolique — Audit ITGC automatisé par IA hybride
-Auteur : Yousra Riouch
+Autrice : Yousra Riouch
 Description : Système hybride LLM + moteur de règles symboliques
               pour la vérification automatique de contrôles ITGC.
 """
@@ -74,7 +74,7 @@ def main():
     print("\n" + "="*55)
     print("  Projet : POC ITGC neuro-symbolique + Problem Management")
     print("  Stack  : Python · API Claude · Règles symboliques")
-    print("  Auteur : Yousra Riouch — 2026")
+    print("  Autrice : Yousra Riouch — 2026")
     print("="*55 + "\n")
 
 
