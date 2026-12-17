@@ -1,4 +1,4 @@
-# POC Neuro-Symbolique — Audit ITGC & Problem Management Automatisés
+# POC Neuro-Symbolique, Audit ITGC & Problem Management Automatisés
 
 **Autrice :** Yousra Riouch
 **Année :** 2026
@@ -6,7 +6,7 @@
 
 ## Contexte
 
-Les contrôles généraux informatiques (**ITGC — IT General Controls**) sont au cœur de tout audit de conformité SI : respect des délais de résolution d'incidents (SLA), séparation des tâches sur les changements de production, traçabilité des décisions, etc. En pratique, ces contrôles s'appuient sur des tickets rédigés en texte libre (incidents, changements), dont l'analyse manuelle est chronophage et sujette à l'erreur humaine.
+Les contrôles généraux informatiques (**ITGC / IT General Controls**) sont au cœur de tout audit de conformité SI : respect des délais de résolution d'incidents (SLA), séparation des tâches sur les changements de production, traçabilité des décisions, etc. En pratique, ces contrôles s'appuient sur des tickets rédigés en texte libre (incidents, changements), dont l'analyse manuelle est chronophage et sujette à l'erreur humaine.
 
 Le projet s'étend au-delà du simple contrôle de conformité : une fois une non-conformité détectée, encore faut-il savoir **laquelle mérite une investigation approfondie**. C'est le rôle du module `problem_management/`, qui applique le triage caractéristique du métier de Gestionnaire de Problèmes — identification des incidents "candidats" selon leur récurrence, leur sévérité et leur impact, plutôt qu'un traitement uniforme de chaque ticket pris isolément.
 
@@ -51,7 +51,7 @@ Chaque décision est journalisée avec l'intégralité de son contexte : horodat
 
 ## Extension Problem Management — [`problem_management/`](problem_management/)
 
-Cette couche s'exécute après l'audit ITGC et applique une logique inspirée directement de la pratique ITIL du Problem Management. Elle répond à une limite du POC initial : détecter une non-conformité est utile, mais un Gestionnaire de Problèmes doit aussi savoir **laquelle escalader** — toutes ne justifient pas une RCA.
+Cette couche s'exécute après l'audit ITGC et applique une logique inspirée directement de la pratique ITIL du Problem Management. Elle répond à une limite du POC initial : détecter une non-conformité est utile, mais un Gestionnaire de Problèmes doit aussi savoir **laquelle escalader** ; toutes ne justifient pas une RCA.
 
 ### 1. Détection des candidats — [`candidate_detector.py`](problem_management/candidate_detector.py)
 
@@ -59,7 +59,7 @@ Regroupe les non-conformités du journal d'audit par règle violée, et calcule 
 - sa **récurrence** (nombre d'occurrences)
 - sa **sévérité cumulée** (pondération par criticité — un manquement d'approbation CAB pèse plus qu'un dépassement de SLA P2 isolé)
 
-Une règle devient "candidate" au Problem Management si elle dépasse un seuil de récurrence **ou** de sévérité — reflétant explicitement les critères réels de triage (récurrence, sévérité, impact). Cette étape reste **100 % symbolique, sans LLM** : le triage candidat/non-candidat doit rester déterministe et auditable.
+Une règle devient "candidate" au Problem Management si elle dépasse un seuil de récurrence **ou** de sévérité ; reflétant explicitement les critères réels de triage (récurrence, sévérité, impact). Cette étape reste **100 % symbolique, sans LLM** : le triage candidat/non-candidat doit rester déterministe et auditable.
 
 ### 2. Hypothèse de cause — [`cause_hypothesis.py`](problem_management/cause_hypothesis.py)
 
