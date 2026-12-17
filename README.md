@@ -12,7 +12,7 @@ Le projet s'étend au-delà du simple contrôle de conformité : une fois une no
 
 Ce POC explore une approche **neuro-symbolique** : combiner la capacité d'un LLM à comprendre du texte non structuré avec la rigueur d'un moteur de règles déterministe pour rendre un verdict de conformité. L'objectif n'est pas de laisser l'IA décider seule de la conformité, mais de l'utiliser uniquement comme **couche d'extraction d'information**, la décision de conformité restant entièrement pilotée par des règles explicites, auditables et modifiables sans réentraînement.
 
-Cette séparation est le principe central du projet : un LLM est probabiliste et non déterministe — inadapté pour rendre un verdict d'audit fiable et reproductible. Un moteur de règles symboliques, lui, est déterministe, traçable et facilement justifiable devant un auditeur externe. Le neuro-symbolique combine les deux forces sans exposer leurs faiblesses respectives.
+Cette séparation est le principe central du projet : un LLM est probabiliste et non déterministe; inadapté pour rendre un verdict d'audit fiable et reproductible. Un moteur de règles symboliques, lui, est déterministe, traçable et facilement justifiable devant un auditeur externe. Le neuro-symbolique combine les deux forces sans exposer leurs faiblesses respectives.
 
 ## Architecture en 3 couches
 
@@ -40,14 +40,14 @@ Le LLM ne fait ici que de la **compréhension de texte** (NLU) — il ne juge ja
 
 Les données extraites sont évaluées par des règles métier déterministes et 100 % explicites :
 
-- **`check_sla`** : SLA de résolution selon la priorité — P1 ≤ 4h, P2 ≤ 8h
+- **`check_sla`** : SLA de résolution selon la priorité : P1 ≤ 4h, P2 ≤ 8h
 - **`check_change_approval`** : tout changement (CHANGE) doit disposer d'une approbation CAB/Change Board documentée (principe de séparation des tâches)
 
 Chaque règle retourne un verdict (`True`/`False`/`None`) accompagné d'une justification textuelle explicite — aucune "boîte noire" à ce niveau.
 
 ### 3. Traçabilité — [`engine/audit_engine.py`](engine/audit_engine.py)
 
-Chaque décision est journalisée avec l'intégralité de son contexte : horodatage, extrait du texte source, données extraites par le LLM (y compris son niveau de confiance), règle appliquée et justification du verdict. Le journal est exporté en CSV (`output/audit_log.csv`), ce qui permet une revue humaine et une piste d'audit complète — un point essentiel pour la défendabilité du système face à un auditeur.
+Chaque décision est journalisée avec l'intégralité de son contexte : horodatage, extrait du texte source, données extraites par le LLM (y compris son niveau de confiance), règle appliquée et justification du verdict. Le journal est exporté en CSV (`output/audit_log.csv`), ce qui permet une revue humaine et une piste d'audit complète ; un point essentiel pour la défendabilité du système face à un auditeur.
 
 ## Extension Problem Management — [`problem_management/`](problem_management/)
 
@@ -130,7 +130,7 @@ Les 3 tickets conformes (INC001, INC004, CHG001) respectent respectivement leur 
 
 ### Limites actuelles
 
-- **Jeu de test réduit** : 8 tickets ne permettent aucune conclusion statistiquement significative sur la fiabilité de l'extraction LLM. Un jeu de validation plus large, avec vérité terrain annotée manuellement, est nécessaire. Les seuils de récurrence (`RECURRENCE_THRESHOLD = 2`) et de sévérité du module `candidate_detector.py` sont volontairement bas pour rester démontrables sur un petit jeu de test — ils devraient être recalibrés sur un historique réel avant tout usage en production.
+- **Jeu de test réduit** : 8 tickets ne permettent aucune conclusion statistiquement significative sur la fiabilité de l'extraction LLM. Un jeu de validation plus large, avec vérité terrain annotée manuellement, est nécessaire. Les seuils de récurrence (`RECURRENCE_THRESHOLD = 2`) et de sévérité du module `candidate_detector.py` sont volontairement bas pour rester démontrables sur un petit jeu de test ; ils devraient être recalibrés sur un historique réel avant tout usage en production.
 - **Absence de validation automatisée de l'extraction** : les champs `expected_*` de `tickets.json` ne sont pas comparés programmatiquement à l'extraction réelle du LLM (seule la logique métier en aval — règles, candidats, Known Error — est couverte par `tests/`, avec extraction mockée).
 - **Pas de gestion du non-déterminisme du LLM** : aucune mesure de stabilité de l'extraction (température, répétabilité) n'est en place, ni sur l'extraction initiale ni sur la suggestion d'hypothèse de cause.
 - **Couverture de règles limitée** : seules deux familles de contrôles ITGC sont implémentées (SLA incidents, approbation des changements). La gestion des accès ou la ségrégation des environnements ne sont pas couvertes.
